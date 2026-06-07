@@ -1,9 +1,11 @@
+import {  useNavigate } from 'react-router-dom'
 import StudentLayout from '../../layouts/StudentLayout'
 import { useApp } from '../../context/AppContext'
 import { useAuth } from '../../context/AuthContext'
 import Badge from '../../components/common/Badge'
 import { EVENTS } from '../../data/dummy'
-import { HiCurrencyRupee, HiCalendar, HiCheckCircle, HiClock } from 'react-icons/hi'
+import { HiCurrencyRupee, HiCalendar, HiCheckCircle, HiClock,HiLogout } from 'react-icons/hi'
+
 
 export function StudentFees() {
   const { fees } = useApp()
@@ -200,6 +202,10 @@ export function StudentProfile() {
   const { user } = useAuth()
   const { students } = useApp()
   const me = students.find(s => s.email === user?.email) || students[0]
+  const {  logout } = useAuth()
+const navigate = useNavigate()
+
+  const handleLogout = () => { logout(); navigate('/login') }
 
   return (
     <StudentLayout>
@@ -225,12 +231,18 @@ export function StudentProfile() {
               ['🗓️ Batch', me?.batch],
               ['🔖 Roll No', me?.rollNo],
               ['✅ Attendance', `${me?.attendance}%`],
+              
             ].map(([label, value]) => (
               <div key={label} className="flex items-center justify-between py-2 border-b border-slate-50 dark:border-slate-700/50 last:border-0">
                 <span className="text-sm text-slate-500 dark:text-slate-400">{label}</span>
                 <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">{value}</span>
+                
               </div>
             ))}
+            <button onClick={handleLogout}
+                              className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 font-medium text-sm transition-colors">
+                              <HiLogout className="w-4 h-4" /> Logout
+                            </button>
           </div>
         </div>
       </div>
